@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування книги</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 15px; }
+        .field { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; }
+        input, select, button { padding: 8px 10px; width: 100%; box-sizing: border-box; }
+        button { width: auto; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Редагувати книгу #{{ book.id }}</h1>
+
+    <form method="POST">
+        <div class="field">
+            <label for="title">Назва</label>
+            <input id="title" type="text" name="title" value="{{ book.title }}" required>
+        </div>
+        <div class="field">
+            <label for="author">Автор</label>
+            <input id="author" type="text" name="author" value="{{ book.author }}" required>
+        </div>
+        <div class="field">
+            <label for="year">Рік</label>
+            <input id="year" type="number" name="year" value="{{ book.year if book.year is not none else '' }}">
+        </div>
+        <div class="field">
+            <label for="status">Статус</label>
+            <select id="status" name="status">
+                <option value="unread" {% if book.status == "unread" %}selected{% endif %}>Не прочитано</option>
+                <option value="reading" {% if book.status == "reading" %}selected{% endif %}>Читаю</option>
+                <option value="read" {% if book.status == "read" %}selected{% endif %}>Прочитано</option>
+            </select>
+        </div>
+        <button type="submit">Зберегти зміни</button>
+        <a href="{{ url_for('index') }}">Назад до списку</a>
+    </form>
+</body>
+</html>
